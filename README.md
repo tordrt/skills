@@ -20,6 +20,7 @@ adapted to how I work:
 | `desktop` | (automatic) | Lets agents run GUI apps on a virtual desktop you watch in Komla, with `komla desktop run`. |
 | `electron` | (automatic) | Lets agents run an Electron app under `xvfb-run`, or on a desktop you watch, to test it, screenshot it, or drive it live. |
 | `modernize` | "modernize" | Rebases an old branch and decides if it should still exist. |
+| `twitter-x-search` | `/twitter-x-search <question>` | For non-Grok agents: calls a headless Grok agent with a Twitter/X research prompt and returns that agent's answer. Grok should never run this skill. |
 
 Every skill targets the repo's default branch (`main` or `master`). To use
 another base branch, pass `--base <branch>` (for example
