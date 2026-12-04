@@ -1,10 +1,10 @@
 ---
-name: implement
+name: to-ready
 description: Build what you described, then run ready on it, so it comes back reviewed, rebased, and proven for you to verify and land.
-disable-model-invocation: true
+disable-model-invocation: false
 ---
 
-# Implement
+# To ready
 
 The user described a feature or a problem alongside this skill. Build it on a
 task branch, then hand the branch to `ready`.
