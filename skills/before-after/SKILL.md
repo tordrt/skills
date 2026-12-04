@@ -37,7 +37,8 @@ shots are taken. Pick ports that don't clash with an app already running.
    that cover it, and say which.
 2. **Take each pair** at the same viewport, size, and state, with the page
    settled: fonts loaded, animations off, and clocks or other live content
-   frozen or masked. Use `browser`, `electron`, or `desktop` as fits the app.
+   frozen or masked. Use `headless-browser`, `electron`, or `desktop` as fits
+   the app.
    Save every image outside the repo, in a scratch directory.
 3. **Mark the differences.** Run
    `mark-diff.sh <before.png> <after.png> <out-dir>` from this skill's

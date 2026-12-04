@@ -14,8 +14,8 @@ is not on PATH yet, the CLI is still called `baton`.
 - `komla desktop status` lists running desktops, with each one's browser view
   URL and the `DISPLAY` and `XAUTHORITY` for starting more apps on it.
 - To see it yourself, screenshot its browser view URL with Playwright (see
-  `browser`) once it has connected. In the URL, change `resize=remote` to
-  `resize=scale` and add `view_only=1`, so you neither resize nor control the
-  user's desktop.
+  `headless-browser`) once it has connected. In the URL, change
+  `resize=remote` to `resize=scale` and add `view_only=1`, so you neither
+  resize nor control the user's desktop.
 - `komla desktop stop :<n>` stops a desktop you started. Without a number it
   stops every desktop, including the user's.

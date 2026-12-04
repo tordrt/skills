@@ -16,7 +16,7 @@ adapted to how I work:
 | `ready` | `/ready` | Reviews the current branch with `/code-review` at a depth matched to its risk (up to 3 rounds), fixes what the branch got wrong, rebases and tidies, and captures before/after proof with `before-after`. Stops there, so you verify and land it yourself. |
 | `before-after` | `/before-after` | Just the screenshots: shoots the working tree next to `main` (or a ref you name, like `HEAD`), with the differences boxed, and numbered when there are several (needs ImageMagick 7). No review or commits, so you can iterate before running `ready`. |
 | `land` | "land it" | Syncs `main`, rebases the branch, tidies its history, rechecks, and fast-forwards `main`. In Komla, it then trashes the workspace when nothing is left to do. |
-| `browser` | (automatic) | Lets agents drive a headless browser live with `playwright-cli`, or script it with Playwright, for screenshots and clicking through a flow. For sites that need your sign-ins or block bots, it uses your own Chrome through [browse](https://opencode.ai/product/browse) and asks before acting as you. |
+| `headless-browser` | (automatic) | Lets agents drive a throwaway headless browser live with `playwright-cli`, or script it with Playwright, for screenshots, clicking through a flow, and testing. For your real, signed-in browser, agents use [browse](https://opencode.ai/product/browse) instead. |
 | `desktop` | (automatic) | Lets agents run GUI apps on a virtual desktop you watch in Komla, with `komla desktop run`. |
 | `electron` | (automatic) | Lets agents run an Electron app under `xvfb-run`, or on a desktop you watch, to test it, screenshot it, or drive it live. |
 | `modernize` | "modernize" | Rebases an old branch and decides if it should still exist. |
@@ -34,9 +34,10 @@ Some skills call others. Install the ones they need too:
 - `to-ready` uses `ready`.
 - `ready` uses `land` and `before-after`, plus your agent's built-in code and
   security review (`/code-review` and `/security-review` in Claude Code).
-- `before-after` uses `land` (for picking the base) and whichever of `browser`,
-  `electron`, or `desktop` fits the app.
-- `desktop` uses `browser`, and `electron` uses `browser` and `desktop`.
+- `before-after` uses `land` (for picking the base) and whichever of
+  `headless-browser`, `electron`, or `desktop` fits the app.
+- `desktop` uses `headless-browser`, and `electron` uses `headless-browser`
+  and `desktop`.
 - `modernize` refers to `land`.
 
 ## Changes from upstream
@@ -71,8 +72,8 @@ this repo dropped, such as `~/.claude/skills/review-loop`.
 
 - `git`. `land` handles a `main` that is checked out in another worktree, and
   bare-repo worktree setups.
-- For `browser`: Playwright and `@playwright/cli` installed globally, with
-  their browsers (`npm i -g playwright @playwright/cli && npx playwright install --with-deps chromium && playwright-cli install-browser chrome-for-testing`).
+- For `headless-browser`: Playwright and `@playwright/cli` installed globally,
+  with their browsers (`npm i -g playwright @playwright/cli && npx playwright install --with-deps chromium && playwright-cli install-browser chrome-for-testing`).
   Optionally, [browse](https://opencode.ai/product/browse) and its extension in
   a Chromium-family browser, for using your own signed-in Chrome.
 - For `desktop`: Komla (formerly Baton), with `tigervnc-standalone-server`,

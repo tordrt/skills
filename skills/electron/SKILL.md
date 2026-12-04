@@ -10,8 +10,8 @@ Electron needs a display. On a machine without one, wrap the command in
 
 - Use the project's own e2e and screenshot scripts and docs first (look for
   an `e2e/` folder or `AGENTS.md`). Many need a fresh build.
-- Drive it live or with a script, whichever suits the job (see `browser`). To
-  drive it live, start the app in the background with
+- Drive it live or with a script, whichever suits the job (see
+  `headless-browser`). To drive it live, start the app in the background with
   `--remote-debugging-port=<a free port>` passed to Electron itself, then
   `playwright-cli -s=<name> attach --cdp=http://127.0.0.1:<port>`. Run
   `-s=<name> detach` and stop the app when done. A script can use Playwright's
