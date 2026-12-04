@@ -22,6 +22,7 @@ adapted to how I work:
 | `modernize` | "modernize" | Rebases an old branch and decides if it should still exist. |
 | `prune-agent-docs` | `/prune-agent-docs` | Audits the repo's agent-facing text, turns enforceable rules into lints and tests, then runs a blinded ablation eval to decide which instructions and skills to keep. Prompt by Lauren ([@poteto](https://x.com/poteto)). |
 | `twitter-x-search` | `/twitter-x-search <question>` | For non-Grok agents: calls a headless Grok agent with a Twitter/X research prompt and returns that agent's answer. Grok should never run this skill. |
+| `second-opinion` | `/second-opinion [agy\|claude\|both]` | Asks an agent that hasn't seen the conversation, through Antigravity (`agy -p`, the default) or Claude (`claude -p`), for an independent take on a decision, plan, idea, or work. Pass a model or effort when you want one. |
 
 Every skill targets the repo's default branch (`main` or `master`). To use
 another base branch, pass `--base <branch>` (for example
@@ -77,6 +78,8 @@ this repo dropped, such as `~/.claude/skills/review-loop`.
 - For `desktop`: Komla (formerly Baton), with `tigervnc-standalone-server`,
   `novnc` and `websockify` on the machine.
 - For `electron`: `xvfb` on Linux machines without a display.
+- For `second-opinion`: `agy` signed in with a Google account, and/or
+  `claude` signed in with a Claude plan.
 
 ## Make them yours
 
