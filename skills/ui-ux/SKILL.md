@@ -1,0 +1,62 @@
+---
+name: ui-ux
+description: Pointers for good, modern, minimal UI and UX that carries information with low cognitive load. Use when designing, building, or reviewing a screen, component, or flow.
+---
+
+# UI and UX
+
+Modern, minimal, and powerful. Every element earns its place by helping the
+user finish the task; the best interface needs the least thought. Follow the
+repo's existing design system and components first. These are pointers for
+what it doesn't settle.
+
+## Think first
+
+- Name the one thing the user came to do on this screen, and make it the
+  most obvious thing. Everything else is secondary or gone.
+- Cut before adding. Remove an element, label, border, or option and see if
+  anything is lost. Hide the rare behind progressive disclosure, don't
+  delete it.
+- Choose sensible defaults, prefill what you know, and don't ask twice.
+
+## Convey information
+
+- **Hierarchy** by size, weight, and contrast, in about three levels. If
+  everything is emphasized, nothing is.
+- **Space over lines.** Group with proximity and whitespace before borders,
+  boxes, or dividers. Use a spacing scale (4/8px steps), not ad-hoc values.
+- **Type.** One family, few sizes, body at 16px or more, line length 45-75
+  characters, tabular numerals for data. Left-align text.
+- **Color.** Neutral base, one accent for action, semantic colors only for
+  status. Never color alone: pair it with text or an icon. Contrast at least
+  4.5:1. Support dark mode through tokens, not overrides.
+- **Words.** Plain, specific labels: verbs on buttons ("Save changes"), not
+  "Submit". Say what happened and what to do next. Show data over describing it.
+- **Consistency.** Same thing looks and behaves the same everywhere. Reuse
+  before inventing.
+
+## Low cognitive load
+
+- One primary action per view, visually distinct. Destructive actions are
+  separated, confirmed, or undoable (prefer undo to a confirm dialog).
+- Show state: loading (skeletons over spinners), empty (say what to do),
+  error (say how to fix it, next to the cause), success. Design these first.
+- Respond instantly: optimistic updates, visible feedback within 100ms, no
+  layout shift.
+- Keep users oriented: where am I, what can I do, how do I go back. Don't
+  hide core navigation. Don't make people remember across screens.
+- Forms: one column, labels above fields, validate inline on blur, right
+  input types and autocomplete, mark the optional not the required.
+- Keyboard first-class for power: shortcuts, command palette, focus order
+  and visible focus rings. Dense and fast for experts, clear for newcomers.
+- Motion is functional: 150-250ms, ease-out, to explain change, never to
+  decorate. Honor `prefers-reduced-motion`.
+
+## Check
+
+- Squint test: does the primary action and the main information still stand
+  out when blurred?
+- Works at phone width, touch targets 44px or more, and with keyboard only.
+- Real content: long names, empty lists, 1,000 rows, slow network, errors.
+- Look at it. Screenshot it with `headless-browser` (or `before-after`) and
+  judge the result, not the code.
