@@ -21,6 +21,7 @@ adapted to how I work:
 | `electron` | (automatic) | Lets agents run an Electron app under `xvfb-run`, or on a desktop you watch, to test it, screenshot it, or drive it live. |
 | `ui-ux` | (automatic) | A short set of pointers for modern, minimal UI and UX that conveys information clearly with low cognitive load. |
 | `modernize` | "modernize" | Rebases an old branch and decides if it should still exist. |
+| `zoom-out` | `/zoom-out` | Steps back from a project that grew by patches: finds what you really want from your past prompts, questions the big decisions, plans a 2-4x cut, and proves what it claims. Reports first, then asks whether to just go ahead. Adapted from a post on X. |
 | `prune-agent-docs` | `/prune-agent-docs` | Audits the repo's agent-facing text, turns enforceable rules into lints and tests, then runs a blinded ablation eval to decide which instructions and skills to keep. Prompt by Lauren ([@poteto](https://x.com/poteto)). |
 | `twitter-x-search` | `/twitter-x-search <question>` | For non-Grok agents: calls a headless Grok agent with a Twitter/X research prompt and returns that agent's answer. Grok should never run this skill. |
 | `second-opinion` | `/second-opinion [agy\|claude\|both]` | Asks an agent that hasn't seen the conversation, through Antigravity (`agy -p`, the default) or Claude (`claude -p`), for an independent take on a decision, plan, idea, or work. Pass a model or effort when you want one. |
@@ -40,6 +41,7 @@ Some skills call others. Install the ones they need too:
 - `desktop` uses `headless-browser`, and `electron` uses `headless-browser`
   and `desktop`.
 - `modernize` refers to `land`.
+- `zoom-out` uses `second-opinion`, and hands off to `to-ready` or `ready`.
 
 ## Changes from upstream
 

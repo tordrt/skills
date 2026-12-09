@@ -10,6 +10,15 @@ user finish the task; the best interface needs the least thought. Follow the
 repo's existing design system and components first. These are pointers for
 what it doesn't settle.
 
+## The feel
+
+Someone glances at it for 2 seconds and gets what's happening and what their
+choice is. If they have to think about how to use it, it's wrong. Beauty
+means removing: an icon and a number instead of a label and a sentence. Big
+moments get attention, and small things never pop into their face. Nothing
+jumps, flickers, or shifts, and everything lines up. It feels like clicking
+something solid.
+
 ## Think first
 
 - Name the one thing the user came to do on this screen, and make it the
