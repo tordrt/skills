@@ -9,6 +9,10 @@ Take the current branch to reviewed, rebased, tidy, and proven, then hand it
 to the user, who verifies and lands it. Only the user moves `<base>` to the
 branch.
 
+It's ready when every review finding is fixed, reported as pre-existing, or
+declined; the branch is rebased onto the current `<base>` and tidy; and the
+proof passes on its final head. The steps below are the usual way there.
+
 `<base>` is chosen as `land` describes. Pass it on to `land`.
 
 Invoking this skill is permission to run the app, drive a browser, and take
@@ -30,13 +34,15 @@ screenshots for proof.
 3. **Review** with `/code-review <level> <target>`. Sort each finding, from
    either review, into one of:
    - **Fix:** this branch caused it, and it should be fixed before this
-     ships. Commit as `--fixup`.
+     ships. Commit as `--fixup`, so `land` folds it into the commit it fixes.
    - **Pre-existing:** the same behavior is on `<base>`. Report it; don't fix
      it here.
    - **Decline:** say why in one line.
 
    Review again only if a fix changed a design or code beyond the flagged
-   lines, at most 3 rounds in total. Skip findings you already declined.
+   lines, at most 3 rounds in total. A later round reviews only the fixup
+   commits, not the whole branch again, and skips findings you already
+   declined.
 4. **Rebase and tidy** with `land`, through its recheck step. Note the review
    in the body of the commit it covers, such as
    `Reviewed with /code-review (medium): 2 rounds.`
@@ -45,7 +51,8 @@ screenshots for proof.
    fixed, or otherwise a run showing it works.
 
    If the proof fails, or the diff shows a change the branch made that it
-   shouldn't have, fix it and repeat from step 4. A difference the branch
+   shouldn't have, fix it and repeat from step 4, at most twice. If it still
+   fails, hand off anyway and say exactly what fails. A difference the branch
    didn't cause, such as rendering noise, means retaking the pair, as
    `before-after` describes, not changing code.
 6. **Hand off.** Report the branch and its commits, the review level and
