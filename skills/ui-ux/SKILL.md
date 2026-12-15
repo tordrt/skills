@@ -39,6 +39,10 @@ something solid.
 - **Color.** Neutral base, one accent for action, semantic colors only for
   status. Never color alone: pair it with text or an icon. Contrast at least
   4.5:1. Support dark mode through tokens, not overrides.
+- **Encode, don't explain.** Turn state and numbers into things the eye reads
+  before it reads words: status dots, badges with counts, progress bars,
+  ✓/✗, sparklines, small inline charts. Keep each meaning consistent (green
+  always means healthy), and still pair color with a symbol or text.
 - **Words.** Plain, specific labels: verbs on buttons ("Save changes"), not
   "Submit". Say what happened and what to do next. Show data over describing it.
 - **Consistency.** Same thing looks and behaves the same everywhere. Reuse
