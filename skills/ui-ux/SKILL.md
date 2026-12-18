@@ -52,10 +52,16 @@ something solid.
 
 - One primary action per view, visually distinct. Destructive actions are
   separated, confirmed, or undoable (prefer undo to a confirm dialog).
-- Show state: loading (skeletons over spinners), empty (say what to do),
-  error (say how to fix it, next to the cause), success. Design these first.
-- Respond instantly: optimistic updates, visible feedback within 100ms, no
-  layout shift.
+- Show state: loading, empty (say what to do), error (say how to fix it,
+  next to the cause), success. Design these first.
+- **Never leave them wondering.** Anything that takes time shows that it's
+  happening, right where they acted. A clicked button shows a spinner and
+  disables, so it can't fire twice. Loading content gets a skeleton in its
+  final shape. Background work gets a quiet status ("Saving…" then
+  "Saved", a pulsing dot). Long jobs show progress or the current step.
+- Respond instantly: visible feedback within 100ms, optimistic updates where
+  safe, an indicator once anything passes ~1s, and progress with a way to
+  cancel past ~10s. No layout shift when the result lands.
 - Keep users oriented: where am I, what can I do, how do I go back. Don't
   hide core navigation. Don't make people remember across screens.
 - Forms: one column, labels above fields, validate inline on blur, right
@@ -71,5 +77,7 @@ something solid.
   out when blurred?
 - Works at phone width, touch targets 44px or more, and with keyboard only.
 - Real content: long names, empty lists, 1,000 rows, slow network, errors.
+- Throttle the network and click everything: does every action show it's
+  working, and does nothing sit silent?
 - Look at it. Screenshot it with `headless-browser` (or `before-after`) and
   judge the result, not the code.
