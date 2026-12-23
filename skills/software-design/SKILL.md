@@ -1,6 +1,6 @@
 ---
 name: software-design
-description: Pointers for simple, modular software with small interfaces that hide real work. Use when building a feature, adding or splitting a module, designing an API, schema or data model, planning a system, or refactoring, before writing the code.
+description: Pointers for simple, modular software with small interfaces that hide real work. Use before writing code when building a non-trivial feature, adding or reshaping a module, designing an API, schema or data model, planning a system, or restructuring code.
 ---
 
 # Software design
@@ -14,9 +14,7 @@ of this written down.
 ## The feel
 
 Someone reads the call site and gets it without opening the file behind it.
-There is one obvious place for each thing. If using a module means knowing
-how it works inside, it's wrong. Simple means fewer things to know, not
-fewer lines or more files.
+Simple means fewer things to know, not fewer lines or more files.
 
 ## Think first
 
@@ -45,8 +43,12 @@ types, but also call order, errors, config, and what's slow.
 - **Take on the hard part.** If every caller must handle something the module
   could handle itself, move it in.
 - **Make wrong use impossible.** Types that can't hold an invalid state beat
-  a comment saying "call init first". Check outside input once, where it
-  enters, and trust it after that.
+  a comment saying "call init first". Turn outside input into trusted types
+  where it enters, and don't re-check the same shape in every layer. Access
+  and business rules still get checked where they apply.
+- **Design the failures.** Failures a caller should expect are part of the
+  interface. Bugs fail loudly: don't catch them and return null, and don't
+  leak raw database or HTTP errors.
 - **Deletion test.** Imagine the module gone. If its complexity would spread
   across its callers, keep it. If it would just vanish, it was a pass-through:
   inline it.
@@ -58,28 +60,32 @@ types, but also call order, errors, config, and what's slow.
 - Don't split because a file is long, or pull out a function only to test it.
   Many tiny modules that must be read together are harder than one deep one.
 - One fact, one owner. Derive the rest instead of keeping copies in sync.
+- One place decides how a record changes state, such as an invoice going from
+  draft to sent. Callers ask for the change, they don't set the field.
 - Dependencies point one way, without cycles. Business rules don't know about
-  HTTP, the database, or the screen.
+  HTTP or the screen. Wrap the database only when you really need to swap it.
 - Add a swappable interface only when two things really plug into it, such as
   Stripe in production and a fake in tests. With one, call it directly.
 - Repeating yourself twice is cheaper than the wrong abstraction. Merge code
   that means the same thing, not code that looks alike.
 - Stay in one process and one database until something real, such as load or
   separate deploys, forces a split.
+- Across a network, plan for slow calls, partial failure, and retries up
+  front: timeouts, calls that are safe to repeat, and who cleans up.
 
 ## Easy to test, easy to trust
 
-- Pass dependencies in, and return results instead of changing things
-  elsewhere. Keep decisions in plain functions and side effects at the edges.
-- Test through the interface callers use. A test that breaks when only the
-  inside changed, or has to reach past the interface, points at a wrong shape.
+- Keep decisions in plain functions and side effects at the edges.
+- Pass in only what must vary, such as a payment provider or the clock in
+  tests. Everything else stays inside, out of the caller's way.
+- Test what callers can see, through the interface they use. If a test breaks
+  when only the inside changed, either the test knows too much or the
+  interface is the wrong shape.
 - When modules merge, replace their old tests with tests of the new interface.
-- Across a network, decide what happens when a call is slow, fails halfway,
-  or runs twice.
 
 ## Check
 
-- Can you say what each new module does in one sentence, without "and"?
+- Is each new module's interface clearly simpler than what it hides?
 - Read only the call sites: is it clear what happens?
 - Name a likely next change. How many files does it touch?
 - What can be deleted, inlined, or made private now?
