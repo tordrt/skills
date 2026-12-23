@@ -17,7 +17,8 @@ screenshots or recordings for proof.
 ## Steps
 
 1. **Understand it.** For a bug, reproduce it first.
-2. **Implement** the request on a task branch, and commit it. Ask only if it is
-   ambiguous in a way that changes the result.
+2. **Implement** the request on a task branch, and commit it. Use
+   `software-design` first when it adds or reshapes a module, interface, or
+   data model. Ask only if it is ambiguous in a way that changes the result.
 3. **Run `ready`** on the branch. Its hand-off is this skill's hand-off. The
    user verifies the branch and lands it.

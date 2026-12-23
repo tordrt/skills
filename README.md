@@ -20,6 +20,7 @@ adapted to how I work:
 | `desktop` | (automatic) | Lets agents run GUI apps on a virtual desktop you watch in Komla, with `komla desktop run`. |
 | `electron` | (automatic) | Lets agents run an Electron app under `xvfb-run`, or on a desktop you watch, to test it, screenshot it, or drive it live. |
 | `ui-ux` | (automatic) | A short set of pointers for modern, minimal UI and UX that conveys information clearly with low cognitive load. |
+| `software-design` | (automatic) | A short set of pointers for simple, modular code: small interfaces that hide real work, splits in the right places, and nothing built before it's needed. Principles adapted from the `codebase-design` skill behind `/improve-codebase-architecture`. |
 | `seo-content` | (automatic) | How to write guides, articles and landing pages people find through search or AI assistants: answer first, keep it short and scannable, and mention the product only after the answer. |
 | `modernize` | "modernize" | Rebases an old branch and decides if it should still exist. |
 | `zoom-out` | `/zoom-out` | Steps back from a project that grew by patches: finds what you really want from your past prompts, questions the big decisions, plans a 2-4x cut, and proves what it claims. Reports first, then asks whether to just go ahead. Adapted from a post on X. |
@@ -34,7 +35,7 @@ to each other.
 
 Some skills call others. Install the ones they need too:
 
-- `to-ready` uses `ready`.
+- `to-ready` uses `software-design` and `ready`.
 - `ready` uses `land` and `before-after`, plus your agent's built-in code and
   security review (`/code-review` and `/security-review` in Claude Code).
 - `before-after` uses `land` (for picking the base) and whichever of
