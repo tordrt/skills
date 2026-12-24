@@ -28,12 +28,31 @@ something solid.
   delete it.
 - Choose sensible defaults, prefill what you know, and don't ask twice.
 
+## Structure the whole
+
+Simple elements still add up to clutter when they all sit at the same level.
+The eye should meet a few groups, not many items.
+
+- **Chunk first.** Divide the screen into a few regions, each with one job,
+  and rank them. One dominates; the rest are visibly quieter.
+- **Uneven space.** Leave at least twice as much space between groups as
+  within them, on a spacing scale (4/8px steps). Equal gaps everywhere read
+  as one flat pile.
+- **Separate with the lightest thing that works:** space, then a subtle
+  background shift, then a hairline, then a card. Use a surface when regions
+  differ in role (navigation, content, detail) or when dense content makes
+  space alone ambiguous. Avoid cards inside cards.
+- **Quiet the supporting cast.** Mute metadata and show secondary actions as
+  plain text or icons. Dim the neighbors before enlarging the star.
+- **Spend signals on exceptions.** If every row has a badge, none stands out.
+  The normal state stays quiet; what needs attention gets the color.
+- **Share edges.** Use few alignment lines and the same anatomy in every row,
+  so the eye learns the pattern once.
+
 ## Convey information
 
 - **Hierarchy** by size, weight, and contrast, in about three levels. If
   everything is emphasized, nothing is.
-- **Space over lines.** Group with proximity and whitespace before borders,
-  boxes, or dividers. Use a spacing scale (4/8px steps), not ad-hoc values.
 - **Type.** One family, few sizes, body at 16px or more, line length 45-75
   characters, tabular numerals for data. Left-align text.
 - **Color.** Neutral base, one accent for action, semantic colors only for
@@ -74,7 +93,8 @@ something solid.
 ## Check
 
 - Squint test: does the primary action and the main information still stand
-  out when blurred?
+  out when blurred? Can you count the regions and tell which comes first? If
+  it blurs into one even texture, it's too flat.
 - Works at phone width, touch targets 44px or more, and with keyboard only.
 - Real content: long names, empty lists, 1,000 rows, slow network, errors.
 - Throttle the network and click everything: does every action show it's
