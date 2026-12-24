@@ -1,6 +1,6 @@
 ---
 name: ready
-description: Get the current branch ready to land, without landing it. Reviews with /code-review at a depth matched to the change's risk, fixes what the branch got wrong, rebases and tidies, and captures before/after proof, with the differences marked on comparison screenshots. Use when the user asks to get a branch ready, or when another skill hands off to it.
+description: Get the current branch ready to land, without landing it. Reviews with /code-review at a depth matched to the change's risk, fixes what the branch got wrong, rebases and tidies, and proves it works the way the repo verifies changes, with before/after shots for visual ones. Use when the user asks to get a branch ready, or when another skill hands off to it.
 ---
 
 # Ready
@@ -46,17 +46,22 @@ screenshots for proof.
 4. **Rebase and tidy** with `land`, through its recheck step. Note the review
    in the body of the commit it covers, such as
    `Reviewed with /code-review (medium): 2 rounds.`
-5. **Prove it** on the final head: before/after screenshots for visual changes,
-   taken with `before-after` against `<base>`, the bug reproduced and then
-   fixed, or otherwise a run showing it works.
+5. **Prove it** on the final head, with the repo's own `verify` skill (the
+   nearest one, if they nest) or, without one, the verifying steps in its
+   agent docs and scripts. Show the bug reproduced and then fixed, or a run
+   where the change works. For a visual change, also take before/after shots
+   against `<base>`, with the repo's own command or else `before-after`.
+
+   If the repo has no `verify` skill, work out how to verify it, and propose
+   one in the hand-off with what you learned. Don't add it to this branch.
 
    If the proof fails, or the diff shows a change the branch made that it
    shouldn't have, fix it and repeat from step 4, at most twice. If it still
    fails, hand off anyway and say exactly what fails. A difference the branch
-   didn't cause, such as rendering noise, means retaking the pair, as
-   `before-after` describes, not changing code.
+   didn't cause, such as rendering noise, means retaking the pair,
+   not changing code.
 6. **Hand off.** Report the branch and its commits, the review level and
    rounds, what review fixed, what was pre-existing and what you declined, the
-   checks, the paths to the new side-by-sides in this branch's
-   `/tmp/before-after/<branch>/` folder and what each box shows, and how the user can run it. Say "land
-   it" fast-forwards `<base>` when the user is happy.
+   checks, what you verified and how, the paths to any new side-by-sides and
+   what changed in each, and how the user can run it. Say "land it"
+   fast-forwards `<base>` when the user is happy.

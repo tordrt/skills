@@ -12,9 +12,9 @@ adapted to how I work:
 
 | Skill | Say | What it does |
 |---|---|---|
-| `to-ready` | `/to-ready <what to build>` | Builds what you describe, then runs `ready` on it. |
-| `ready` | `/ready` | Reviews the current branch with `/code-review` at a depth matched to its risk (up to 3 rounds), fixes what the branch got wrong, rebases and tidies, and captures before/after proof with `before-after`. Stops there, so you verify and land it yourself. |
-| `before-after` | `/before-after` | Just the screenshots: shoots the working tree next to `main` (or a ref you name, like `HEAD`), with the differences boxed, and numbered when there are several (needs ImageMagick 7). No review or commits, so you can iterate before running `ready`. |
+| `to-ready` | `/to-ready <what to build>` | Builds what you describe, verifying as it goes, then runs `ready` on it. |
+| `ready` | `/ready` | Reviews the current branch with `/code-review` at a depth matched to its risk (up to 3 rounds), fixes what the branch got wrong, rebases and tidies, and proves it works with the repo's own `verify` skill, plus before/after shots for visual changes. Stops there, so you verify and land it yourself. |
+| `before-after` | `/before-after` | Just the screenshots, with the repo's own before/after command if it has one. Otherwise shoots the working tree next to `main` (or a ref you name, like `HEAD`), with the differences boxed, and numbered when there are several (needs ImageMagick 7). No review or commits, so you can iterate before running `ready`. |
 | `land` | "land it" | Syncs `main`, rebases the branch, tidies its history, rechecks, and fast-forwards `main`. In Komla, it then trashes the workspace when nothing is left to do. |
 | `headless-browser` | (automatic) | Lets agents drive a throwaway headless browser live with `playwright-cli`, or script it with Playwright, for screenshots, clicking through a flow, and testing. For your real, signed-in browser, agents use [browse](https://opencode.ai/product/browse) instead. |
 | `desktop` | (automatic) | Lets agents run GUI apps on a virtual desktop you watch in Komla, with `komla desktop run`. |
@@ -44,6 +44,22 @@ Some skills call others. Install the ones they need too:
   and `desktop`.
 - `modernize` refers to `land`.
 - `zoom-out` uses `second-opinion`, and hands off to `to-ready` or `ready`.
+
+## A `verify` skill per repo
+
+The skills here are general. How to check a change is not, so each repo keeps
+that in its own `.claude/skills/verify/SKILL.md`, and `to-ready`, `ready` and
+`before-after` use it. A repo can nest several, such as one per app. Keep it
+short, and point at scripts and docs rather than repeating them:
+
+- how to start the app beside other worktrees, and stop it
+- how to sign in, seed data, and reach a given state
+- how to look at it and click through it, and which tests cover what
+- the before/after command, for repos with a UI
+- what not to touch, such as real data or anything that costs money
+
+Without one, `ready` works out how to verify and proposes a skill in its
+hand-off.
 
 ## Changes from upstream
 
