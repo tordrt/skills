@@ -108,6 +108,10 @@ this repo dropped, such as `~/.claude/skills/review-loop`.
 Put personal settings, like not pushing when landing, in your `CLAUDE.md`, so
 you can update the skills without losing them.
 
+## Prompts
+
+- [ai-subscription-prompts.md](ai-subscription-prompts.md): High-leverage autonomous prompts for turning spare or expiring AI subscription capacity into codebase, performance, and workflow improvements.
+
 ## License
 
 [MIT](LICENSE), from upstream.
