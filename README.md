@@ -27,6 +27,7 @@ adapted to how I work:
 | `prune-agent-docs` | `/prune-agent-docs` | Audits the repo's agent-facing text, turns enforceable rules into lints and tests, then runs a blinded ablation eval to decide which instructions and skills to keep. Prompt by Lauren ([@poteto](https://x.com/poteto)). |
 | `twitter-x-search` | `/twitter-x-search <question>` | For non-Grok agents: calls a headless Grok agent with a Twitter/X research prompt and returns that agent's answer. Grok should never run this skill. |
 | `second-opinion` | `/second-opinion [agy\|claude\|both]` | Asks an agent that hasn't seen the conversation, through Antigravity (`agy -p`, the default) or Claude (`claude -p`), for an independent take on a decision, plan, idea, or work. Pass a model or effort when you want one. |
+| `socratic-tutor` | "teach me <topic>" | Structured Socratic tutoring to mastery: diagnostic placement, a 0–5 skill map, one-question-at-a-time teaching with spaced review, and a final assessment. From [janestreet/agent_skills](https://github.com/janestreet/agent_skills/tree/master/socratic-tutor). |
 
 Every skill targets the repo's default branch (`main` or `master`). To use
 another base branch, pass `--base <branch>` (for example
