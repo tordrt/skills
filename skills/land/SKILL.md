@@ -20,9 +20,13 @@ Other skills take the same flag and pass it on.
 
 If `<base>` is checked out in another worktree (`git worktree list`), move it
 there with `git -C <path> merge --ff-only <ref>`, and only if that worktree is
-clean; if it's dirty, ask. Otherwise use `git fetch <remote> <remote-base>:<base>`
-or `git fetch . HEAD:<base>`. Never move `<base>` with `branch -f`,
-`update-ref` or `reset`.
+clean; if it's dirty, ask. Ignore `(bare)` entries from `git worktree list` —
+they are not worktrees, so never run `git status` or `merge` in them.
+Otherwise use `git fetch <remote> <remote-base>:<base>` or
+`git fetch . HEAD:<base>`. Never move `<base>` with `branch -f`, `update-ref`
+or `reset`. Before passing `<base>` or `<upstream>` to `rev-parse` /
+`merge-base`, verify the ref exists (`git show-ref --verify --quiet
+refs/heads/<base>` or `refs/remotes/<remote>/<remote-base>`).
 
 ## Steps
 
