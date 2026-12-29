@@ -10,9 +10,9 @@ to the user, who verifies and lands it. Only the user moves `<base>` to the
 branch.
 
 It's ready when every review finding is fixed, reported as pre-existing, or
-declined; the branch is rebased and tidy; and the proof passes on its final
-head. If `<base>` moves after step 4, leave it: `land` rebases again. The steps
-below are the usual way there.
+declined; the branch is rebased and tidy; and the full check and the proof
+have passed on its work. Rebase once, in step 4. If `<base>` moves after that,
+leave it: `land` rebases again. The steps below are the usual way there.
 
 `<base>` is chosen as `land` describes. Pass it on to `land`.
 
@@ -44,8 +44,9 @@ screenshots for proof.
    lines, at most 3 rounds in total. A later round reviews only the fixup
    commits, not the whole branch again, and skips findings you already
    declined.
-4. **Rebase and tidy** with `land`, through its recheck step. Note the review
-   in the body of the commit it covers, such as
+4. **Rebase and tidy** with `land`, through its step 5, which runs the full
+   check if it hasn't passed on this work since the review's fixes. Note the
+   review in the body of the commit it covers, such as
    `Reviewed with /code-review (medium): 2 rounds.`
 5. **Prove it** on the final head, with the repo's own `verify` skill (the
    nearest one, if they nest) or, without one, the verifying steps in its
