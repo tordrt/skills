@@ -24,7 +24,8 @@ screenshots or recordings for proof.
    that changes the result.
 3. **Verify as you go**, with the repo's `verify` skill if it has one: run the
    real thing, look at it, try the edge cases, and fix what you find before
-   moving on. Leave a slow full check to `ready`, which runs it after the
-   review's fixes.
+   moving on. For docs or instructions alone, check the edits directly.
+   Leave any full check to `ready` after review. Pass along commands, results
+   and commit IDs so it can reuse them.
 4. **Run `ready`** on the branch. Its hand-off is this skill's hand-off. The
    user verifies the branch and lands it.
